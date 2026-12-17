@@ -16,14 +16,14 @@ services:
       - PORT=3000
       - BASE_API_URL=api
       - CLIENT_URL=http://localhost:8080
-      - JWT_SECRET=update_your_JWT_secret
+      - JWT_SECRET=${JWT_SECRET}
       - MONGO_URI=mongodb://mongo:27017/mern_ecommerce # Default Mongo URL & DB name when running project locally
     ports:
       - '3000:3000'
     command: [
         'sh',
         '-c',
-        'npm run seed:db admin@example.com admin123 && npm start'
+        'npm run seed:db ${ADMIN_EMAIL} ${ADMIN_PASSWORD} && npm start'
       ] # Default email and password arguments to database seed script - update your admin email and password
     depends_on:
       - mongo
