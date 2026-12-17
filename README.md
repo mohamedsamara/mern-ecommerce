@@ -1,118 +1,294 @@
-# MERN Ecommerce
+# Cloud-Based MERN E-Commerce Platform
 
-## Description
+## 1. Project Overview
 
-An ecommerce store built with MERN stack, and utilizes third party API's. This ecommerce store enable three main different flows or implementations:
+The Cloud-Based MERN E-Commerce Platform is a full-stack online shopping application developed using the MERN (MongoDB, Express.js, React.js, and Node.js) technology stack and deployed using cloud infrastructure.
 
-1. Buyers browse the store categories, products and brands
-2. Sellers or Merchants manage their own brand component
-3. Admins manage and control the entire store components 
+The project demonstrates how cloud computing services can be integrated to build, deploy, and operate an e-commerce application. It provides an online shopping environment where customers can browse products, manage shopping carts, and place orders, while merchants and administrators can manage products and store operations.
 
-### Features:
+The primary objective is to demonstrate frontend-to-backend connectivity, cloud-based database integration, containerization, deployment, and the application of cloud architecture best practices.
 
-  * Node provides the backend environment for this application
-  * Express middleware is used to handle requests, routes
-  * Mongoose schemas to model the application data
-  * React for displaying UI components
-  * Redux to manage application's state
-  * Redux Thunk middleware to handle asynchronous redux actions
+### 1.1 Project Objectives
 
-## Demo
+- Develop a functional cloud-based e-commerce application.
+- Demonstrate frontend-to-backend connectivity.
+- Integrate a cloud-hosted database.
+- Implement containerization using Docker.
+- Deploy application components using Microsoft Azure.
+- Demonstrate secure authentication and data management.
+- Evaluate cloud architecture, scalability, security, and reliability.
 
-This application is deployed on Vercel Please check it out :smile: [here](https://mern-store-gold.vercel.app).
+### 1.2 Main User Roles
 
-See admin dashboard [demo](https://mernstore-bucket.s3.us-east-2.amazonaws.com/admin.mp4)
+The application supports three primary user roles:
 
-## Docker Guide
+1. **Customers:** Browse product categories, brands, and products, manage shopping carts, and complete purchases.
+2. **Merchants:** Manage their brand-related products and associated store information.
+3. **Administrators:** Manage and oversee the overall e-commerce platform, including users, products, categories, brands, and orders.
 
-To run this project locally you can use docker compose provided in the repository. Here is a guide on how to run this project locally using docker compose.
+---
 
-Clone the repository
+## 2. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| MongoDB Atlas | Cloud-hosted NoSQL database |
+| Express.js | Backend web application framework |
+| React.js | Frontend user interface |
+| Node.js | Backend runtime environment |
+| Redux | Application state management |
+| Redux Thunk | Handling asynchronous Redux actions |
+| Mongoose | MongoDB object modelling |
+| Docker | Application containerization |
+| Docker Compose | Local multi-container development |
+| Microsoft Azure | Cloud deployment infrastructure |
+| GitHub | Source code management and collaboration |
+
+---
+
+## 3. System Architecture
+
+The application follows a client-server architecture in which the React frontend communicates with the Node.js and Express backend through API requests.
+
+The backend processes requests, applies business logic, manages authentication, and communicates with MongoDB Atlas through Mongoose.
+
+### 3.1 Application Workflow
+
+1. Customers access the React-based frontend.
+2. The frontend sends API requests to the backend.
+3. The Express server processes incoming requests through routes and middleware.
+4. The backend interacts with MongoDB Atlas to retrieve or update information.
+5. The database returns the requested information.
+6. The backend sends a response to the frontend.
+7. The frontend updates the interface to display the results.
+
+### 3.2 Cloud Architecture Components
+
+- **Frontend:** React application providing the customer and administrative interfaces.
+- **Backend:** Node.js and Express application handling API requests and business logic.
+- **Database:** MongoDB Atlas providing cloud-based data storage.
+- **Containerization:** Docker packages application components into containers.
+- **Cloud Hosting:** Microsoft Azure provides the infrastructure used to deploy the application.
+
+---
+
+## 4. Application Features
+
+### 4.1 Customer Features
+
+- User registration and authentication.
+- Browse products, brands, and categories.
+- View individual product information.
+- Add and remove products from shopping carts.
+- Complete the checkout process.
+- Create and view orders.
+
+### 4.2 Merchant Features
+
+- Manage merchant-related brand information.
+- Manage associated products.
+
+### 4.3 Administrator Features
+
+- Administrative dashboard.
+- Manage customers and users.
+- Manage products and categories.
+- Manage brands and merchants.
+- Monitor and manage orders.
+
+---
+
+## 5. Database Structure
+
+The application uses MongoDB Atlas as its cloud database.
+
+The database uses Mongoose schemas to define and manage application data.
+
+The primary data models include:
+
+- User
+- Product
+- Category
+- Brand
+- Merchant
+- Cart
+- Order
+- Address
+- Review
+- Wishlist
+- Contact
+
+The database stores customer information, product details, shopping cart information, and order records.
+
+MongoDB Atlas provides managed cloud database hosting, allowing the backend application to connect to the database through a configured connection URI.
+
+---
+
+## 6. Security Implementation
+
+The application incorporates several security mechanisms:
+
+- Password hashing using bcrypt.
+- JSON Web Token (JWT) authentication.
+- Role-based access for customers, merchants, and administrators.
+- Environment variables for sensitive configuration.
+- Express middleware for request processing and access control.
+- Database authentication through MongoDB Atlas.
+
+Sensitive credentials, including database connection strings and authentication secrets, must be stored as environment variables rather than committed to the source code repository.
+
+---
+
+## 7. Docker and Local Development
+
+Docker is used to containerize the application and simplify local development.
+
+Docker Compose provides a configuration for running the frontend, backend, and local MongoDB services together.
+
+### 7.1 Clone the Repository
+
+```bash
+git clone https://github.com/Janespot/mern-ecommerce.git
+
+cd mern-ecommerce
 ```
-git clone https://github.com/mohamedsamara/mern-ecommerce.git
-```
 
-Edit the dockercompose.yml file and update the the values for MONGO_URI and JWT_SECRET
+### 7.2 Configure Environment Variables
 
-Then simply start the docker compose:
+Create the required environment files and configure the application settings.
 
-```
+Refer to:
+
+- Frontend: `client/.env.example`
+- Backend: `server/.env.example`
+
+Configure the required database connection URI, JWT secret, and other application settings.
+
+### 7.3 Build and Start Docker Containers
+
+```bash
 docker-compose build
 docker-compose up
 ```
 
-## Database Seed
+This starts the application using the local Docker Compose configuration.
 
-* The seed command will create an admin user in the database
-* The email and password are passed with the command as arguments
-* Like below command, replace brackets with email and password. 
-* For more information, see code [here](server/utils/seed.js)
+---
 
-```
-npm run seed:db [email-***@****.com] [password-******] // This is just an example.
-```
+## 8. Database Seeding
 
-## Install
+The project includes a database seeding utility that creates an administrator account and populates the database with sample categories, brands, and products.
 
-`npm install` in the project root will install dependencies in both `client` and `server`. [See package.json](package.json)
+The seed script is located at:
 
-Some basic Git commands are:
+`server/utils/seed.js`
 
-```
-git clone https://github.com/mohamedsamara/mern-ecommerce.git
-cd project
+To run the database seed command:
+
+```bash
+cd server
+
 npm install
+
+npm run seed:db -- admin@example.com YourPassword
 ```
 
-## ENV
+Replace the example email and password with the intended administrator credentials.
 
-Create `.env` file for both client and server. See examples:
+The seeding process creates sample data for application testing and demonstration.
 
-[Frontend ENV](client/.env.example)
+---
 
-[Backend ENV](server/.env.example)
+## 9. Cloud Deployment
 
+The project has been deployed using Microsoft Azure and MongoDB Atlas.
 
-## Vercel Deployment
+The deployment demonstrates the use of cloud infrastructure to host the application while maintaining a connection to a managed cloud database.
 
-Both frontend and backend are deployed on Vercel from the same repository. When deploying on Vercel, make sure to specifiy the root directory as `client` and `server` when importing the repository. See [client vercel.json](client/vercel.json) and [server vercel.json](server/vercel.json).
+### 9.1 Deployment Components
 
-## Start development
+- **Microsoft Azure:** Cloud application hosting.
+- **Azure Container Registry:** Container image storage.
+- **Docker:** Application containerization.
+- **MongoDB Atlas:** Managed cloud database.
+- **GitHub:** Source code repository.
 
-```
-npm run dev
-```
+### 9.2 Application Connectivity
 
-## Languages & tools
+The deployed application communicates through the following architecture:
 
-- [Node](https://nodejs.org/en/)
+**React Frontend → Backend API → Express Routes and Middleware → Mongoose → MongoDB Atlas**
 
-- [Express](https://expressjs.com/)
+Environment variables configure the application URLs, database connection, authentication secrets, and other deployment settings.
 
-- [Mongoose](https://mongoosejs.com/)
+Actual Azure resource names and deployment configurations have been documented separately using deployment screenshots and architecture diagrams. Check `CLOUD.md`
 
-- [React](https://reactjs.org/)
+---
 
-- [Webpack](https://webpack.js.org/)
+## 10. Testing and Proof of Concept
 
+The application was tested to demonstrate that its main e-commerce workflows operate successfully.
 
-### Code Formatter
+The proof of concept includes:
 
-- Add a `.vscode` directory
-- Create a file `settings.json` inside `.vscode`
-- Install Prettier - Code formatter in VSCode
-- Add the following snippet:  
+- Customer registration and login.
+- Product browsing.
+- Shopping cart functionality.
+- Checkout and order creation.
+- Administrator login.
+- Product and category management.
+- Order persistence in MongoDB Atlas.
+- Frontend-to-backend communication.
+- Successful cloud deployment.
 
-```json
+Successful customer and administrator workflows demonstrate the integration of the application's frontend, backend, and database components.
 
-    {
-      "editor.formatOnSave": true,
-      "prettier.singleQuote": true,
-      "prettier.arrowParens": "avoid",
-      "prettier.jsxSingleQuote": true,
-      "prettier.trailingComma": "none",
-      "javascript.preferences.quoteStyle": "single",
-    }
+---
 
-```
+## 11. Evaluation and Future Improvements
 
+Although the application demonstrates a functional cloud-based e-commerce solution, several areas could be improved in future development:
+
+- Automated CI/CD deployment pipelines.
+- Improved monitoring and centralized logging.
+- Automated database backups and recovery testing.
+- Enhanced security and access management.
+- Load balancing and horizontal scaling.
+- Performance optimization and caching.
+- Automated application testing.
+- Payment gateway integration.
+
+These improvements would further strengthen the application's reliability, scalability, security, and production readiness.
+
+---
+
+## 12. Conclusion
+
+The Cloud-Based MERN E-Commerce Platform demonstrates how modern web technologies and cloud computing services can be integrated to develop and deploy a functional online shopping application.
+
+By combining React, Node.js, Express, MongoDB Atlas, Docker, and Microsoft Azure, the project demonstrates frontend-to-backend connectivity, cloud database integration, containerization, and cloud application deployment.
+
+The project provides a practical proof of concept for understanding cloud architecture, application integration, deployment strategies, and cloud computing best practices.
+
+---
+
+## 13. References and Documentation
+
+- [MongoDB Documentation](https://www.mongodb.com/docs/)
+- [Microsoft Azure Documentation](https://learn.microsoft.com/en-us/azure/)
+- [Docker Documentation](https://docs.docker.com/)
+- [React Documentation](https://react.dev/)
+- [Node.js Documentation](https://nodejs.org/en/docs/)
+- [Express.js Documentation](https://expressjs.com/)
+- [Mongoose Documentation](https://mongoosejs.com/docs/guide.html)
+
+## 13. Acknowledgements
+
+This project is based on the open-source MERN E-Commerce application originally developed by [Mohamed Samara](https://github.com/mohamedsamara).
+
+The original repository provided the foundation for the project. The application was extended and adapted for Cloud Computing Project, focusing on cloud deployment, Docker containerization, Azure infrastructure, and MongoDB Atlas integration.
+
+Original source repository:
+[GitHub – Mohamed Samara: MERN E-Commerce](https://github.com/mohamedsamara/mern-ecommerce)
+
+I acknowledge and appreciate the original developer's work and contributions to the open-source community.
